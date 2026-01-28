@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import {
   ArrowLeft,
   Plus,
@@ -27,6 +27,17 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { initialThreatData, type Threat } from "@/lib/data";
 import { cn } from "@/lib/utils";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
 
 const severityConfig = {
   CRITICAL: {
@@ -113,6 +124,20 @@ function ThreatCard({ threat }: { threat: Threat }) {
 
 export default function ThreatManagementPage() {
   const [threats, setThreats] = useState<Threat[]>([]);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [statusFilter, setStatusFilter] = useState("all");
+  const [severityFilter, setSeverityFilter] = useState("all");
+  const [isReportDialogOpen, setIsReportDialogOpen] = useState(false);
+
+  const initialNewThreatState = {
+    title: "",
+    severity: "MEDIUM" as Threat["severity"],
+    type: "",
+    description: "",
+    ip: "",
+    target: "",
+  };
+  const [newThreat, setNewThreat] = useState(initialNewThreatState);
 
   useEffect(() => {
     const sortedThreats = [...initialThreatData].sort(
@@ -120,6 +145,50 @@ export default function ThreatManagementPage() {
     );
     setThreats(sortedThreats);
   }, []);
+
+  const filteredThreats = useMemo(() => {
+    return threats.filter((threat) => {
+      const searchMatch =
+        searchQuery === "" ||
+        threat.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        threat.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        threat.ip.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        threat.type.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        threat.target.toLowerCase().includes(searchQuery.toLowerCase());
+
+      const statusMatch = statusFilter === "all" || threat.status.toLowerCase() === statusFilter;
+      const severityMatch = severityFilter === "all" || threat.severity.toLowerCase() === severityFilter;
+
+      return searchMatch && statusMatch && severityMatch;
+    });
+  }, [threats, searchQuery, statusFilter, severityFilter]);
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { name, value } = e.target;
+    setNewThreat((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleSeverityChange = (value: Threat["severity"]) => {
+    setNewThreat((prev) => ({ ...prev, severity: value }));
+  };
+
+  const handleReportSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newThreat.title || !newThreat.type || !newThreat.description || !newThreat.ip || !newThreat.target) {
+        // Basic validation
+        alert("Please fill out all fields.");
+        return;
+    }
+    const newThreatData: Threat = {
+      id: crypto.randomUUID(),
+      ...newThreat,
+      status: "INVESTIGATING",
+      timestamp: new Date(),
+    };
+    setThreats((prev) => [newThreatData, ...prev]);
+    setIsReportDialogOpen(false);
+    setNewThreat(initialNewThreatState);
+  };
 
   return (
     <div className="space-y-8">
@@ -136,18 +205,71 @@ export default function ThreatManagementPage() {
                 </h1>
             </div>
         </div>
-        <Button>
-          <Plus className="mr-2" />
-          Report Threat
-        </Button>
+        <Dialog open={isReportDialogOpen} onOpenChange={setIsReportDialogOpen}>
+          <DialogTrigger asChild>
+            <Button>
+              <Plus className="mr-2" />
+              Report Threat
+            </Button>
+          </DialogTrigger>
+          <DialogContent className="sm:max-w-md">
+            <DialogHeader>
+              <DialogTitle>Report New Threat</DialogTitle>
+              <DialogDescription>
+                Fill in the details for the new threat. Click submit when you're done.
+              </DialogDescription>
+            </DialogHeader>
+            <form onSubmit={handleReportSubmit}>
+              <div className="grid gap-4 py-4">
+                <div className="grid grid-cols-4 items-center gap-4">
+                  <Label htmlFor="title" className="text-right">Title</Label>
+                  <Input id="title" name="title" value={newThreat.title} onChange={handleInputChange} className="col-span-3" required />
+                </div>
+                 <div className="grid grid-cols-4 items-center gap-4">
+                  <Label htmlFor="description" className="text-right">Description</Label>
+                  <Textarea id="description" name="description" value={newThreat.description} onChange={handleInputChange} className="col-span-3" required />
+                </div>
+                <div className="grid grid-cols-4 items-center gap-4">
+                  <Label htmlFor="type" className="text-right">Type</Label>
+                  <Input id="type" name="type" value={newThreat.type} onChange={handleInputChange} className="col-span-3" required />
+                </div>
+                <div className="grid grid-cols-4 items-center gap-4">
+                  <Label htmlFor="ip" className="text-right">Source IP</Label>
+                  <Input id="ip" name="ip" value={newThreat.ip} onChange={handleInputChange} className="col-span-3" required />
+                </div>
+                <div className="grid grid-cols-4 items-center gap-4">
+                  <Label htmlFor="target" className="text-right">Target</Label>
+                  <Input id="target" name="target" value={newThreat.target} onChange={handleInputChange} className="col-span-3" required />
+                </div>
+                <div className="grid grid-cols-4 items-center gap-4">
+                  <Label htmlFor="severity" className="text-right">Severity</Label>
+                  <Select onValueChange={handleSeverityChange} value={newThreat.severity}>
+                    <SelectTrigger className="col-span-3">
+                      <SelectValue placeholder="Select severity" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="CRITICAL">Critical</SelectItem>
+                      <SelectItem value="HIGH">High</SelectItem>
+                      <SelectItem value="MEDIUM">Medium</SelectItem>
+                      <SelectItem value="LOW">Low</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
+              <DialogFooter>
+                <Button type="submit">Submit Report</Button>
+              </DialogFooter>
+            </form>
+          </DialogContent>
+        </Dialog>
       </header>
 
       <div className="bg-card/50 border border-border/20 rounded-lg p-4 flex flex-col md:flex-row gap-4">
         <div className="relative w-full md:flex-1">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-          <Input placeholder="Search threats..." className="pl-10" />
+          <Input placeholder="Search threats by title, IP, target..." className="pl-10" value={searchQuery} onChange={e => setSearchQuery(e.target.value)} />
         </div>
-        <Select>
+        <Select onValueChange={value => setStatusFilter(value)} value={statusFilter}>
           <SelectTrigger className="w-full md:w-48">
             <SelectValue placeholder="All Status" />
           </SelectTrigger>
@@ -159,7 +281,7 @@ export default function ThreatManagementPage() {
             <SelectItem value="resolved">Resolved</SelectItem>
           </SelectContent>
         </Select>
-        <Select>
+        <Select onValueChange={value => setSeverityFilter(value)} value={severityFilter}>
           <SelectTrigger className="w-full md:w-48">
             <SelectValue placeholder="All Severity" />
           </SelectTrigger>
@@ -175,10 +297,10 @@ export default function ThreatManagementPage() {
 
       <div>
         <p className="text-sm text-muted-foreground mb-4">
-          Showing {threats.length} threats
+          Showing {filteredThreats.length} of {threats.length} threats
         </p>
         <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
-          {threats.map((threat) => (
+          {filteredThreats.map((threat) => (
             <ThreatCard key={threat.id} threat={threat} />
           ))}
         </div>
