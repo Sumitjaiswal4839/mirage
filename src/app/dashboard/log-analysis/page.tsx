@@ -107,7 +107,10 @@ export default function LogAnalysisPage() {
                         <div className="flex items-center gap-4">
                             <span className="font-semibold">Threat Level:</span>
                             <Badge variant="outline" className={cn("font-semibold text-base", threatLevelConfig[result.threatLevel].color)}>
-                                <threatLevelConfig[result.threatLevel].icon className="h-4 w-4 mr-2" />
+                                {(() => {
+                                    const Icon = threatLevelConfig[result.threatLevel].icon;
+                                    return <Icon className="h-4 w-4 mr-2" />;
+                                })()}
                                 {threatLevelConfig[result.threatLevel].label}
                             </Badge>
                         </div>
