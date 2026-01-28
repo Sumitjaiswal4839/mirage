@@ -8,6 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { GlobalAttackMap } from "@/components/dashboard/global-attack-map";
 import { LiveAlerts } from "@/components/dashboard/live-alerts";
 import { Button } from "@/components/ui/button";
+import Link from "next/link";
 
 interface StatCardProps {
   title: string;
@@ -70,10 +71,12 @@ export default function DashboardPage() {
       </div>
 
       <div className="text-center">
-        <Button size="lg">
-          <Eye className="mr-2 h-4 w-4" />
-          View Detailed Forensics
-        </Button>
+        <Link href="/dashboard/forensics">
+          <Button size="lg">
+            <Eye className="mr-2 h-4 w-4" />
+            View Detailed Forensics
+          </Button>
+        </Link>
       </div>
     </div>
   );
