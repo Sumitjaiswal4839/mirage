@@ -5,6 +5,12 @@
       "description": "A futuristic digital circuit board with glowing pathways.",
       "imageUrl": "https://images.unsplash.com/photo-1593432294665-334c657a7316?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxjeWJlcnB1bmslMjBjaXJjdWl0fGVufDB8fHx8MTcyMDY0MzQyN3ww&ixlib=rb-4.0.3&q=80&w=1080",
       "imageHint": "cyberpunk circuit"
+    },
+    {
+      "id": "global-attack-map",
+      "description": "A dark, stylized world map for displaying attack data.",
+      "imageUrl": "https://images.unsplash.com/photo-1539622106124-68c46b3f4634?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageHint": "dark world map"
     }
   ]
 }

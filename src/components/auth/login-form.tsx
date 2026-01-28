@@ -22,7 +22,7 @@ export function LoginForm() {
         <div className="flex justify-center mb-4">
             <ShieldCheck className="w-12 h-12 text-primary" />
         </div>
-        <CardTitle className="text-2xl font-headline">Mirage CyberView</CardTitle>
+        <CardTitle className="text-2xl font-headline uppercase tracking-wider">Mirage Control</CardTitle>
         <CardDescription>Enter your credentials to access your dashboard</CardDescription>
       </CardHeader>
       <CardContent>

@@ -62,7 +62,7 @@ export function DashboardSidebar() {
         <div className="flex h-16 items-center border-b px-6">
           <Link href="/dashboard" className="flex items-center gap-2 font-semibold">
             <ShieldCheck className="h-6 w-6 text-primary" />
-            <span className="font-headline text-lg">Mirage CyberView</span>
+            <span className="font-headline text-lg uppercase tracking-wider">Mirage Control</span>
           </Link>
         </div>
         <div className="flex flex-1 flex-col justify-between">
@@ -116,7 +116,7 @@ export function DashboardSidebar() {
              <div className="flex h-16 items-center border-b px-6">
                 <Link href="/dashboard" className="flex items-center gap-2 font-semibold">
                   <ShieldCheck className="h-6 w-6 text-primary" />
-                  <span className="font-headline text-lg">Mirage</span>
+                  <span className="font-headline text-lg uppercase tracking-wider">Mirage</span>
                 </Link>
               </div>
             <NavContent isMobile={true} />
@@ -124,7 +124,7 @@ export function DashboardSidebar() {
         </Sheet>
         <Link href="/dashboard" className="flex items-center gap-2 font-semibold md:hidden">
           <ShieldCheck className="h-6 w-6 text-primary" />
-          <span className="font-headline text-lg">Mirage</span>
+          <span className="font-headline text-lg uppercase tracking-wider">Mirage</span>
         </Link>
       </header>
     </>

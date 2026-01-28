@@ -3,8 +3,8 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: 'Mirage CyberView | Expert Threat Intelligence',
-  description: 'Next-generation cyber threat monitoring and analysis dashboard.',
+  title: 'MIRAGE CONTROL',
+  description: 'Real-time Threat Intelligence Dashboard.',
 };
 
 export default function RootLayout({
