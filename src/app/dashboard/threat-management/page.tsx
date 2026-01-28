@@ -14,6 +14,9 @@ import {
   Shield,
   ShieldCheck,
   ShieldAlert,
+  User,
+  Target,
+  CheckCircle,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -69,7 +72,7 @@ const statusConfig = {
   RESOLVED: { color: "bg-green-500/20 text-green-400 border-green-500/30" },
 };
 
-function ThreatCard({ threat }: { threat: Threat }) {
+function ThreatCard({ threat, onViewDetails }: { threat: Threat, onViewDetails: () => void }) {
   const SeverityIcon = severityConfig[threat.severity].icon;
 
   return (
@@ -114,12 +117,89 @@ function ThreatCard({ threat }: { threat: Threat }) {
           </span>
         </div>
       </div>
-      <Button variant="outline" className="w-full">
+      <Button variant="outline" className="w-full" onClick={onViewDetails}>
         <Eye className="mr-2" />
         View Details
       </Button>
     </div>
   );
+}
+
+function ThreatDetailsDialog({ threat, open, onOpenChange, onMarkResolved }: { threat: Threat | null, open: boolean, onOpenChange: (open: boolean) => void, onMarkResolved: (threatId: string) => void }) {
+    if (!threat) return null;
+
+    const SeverityIcon = severityConfig[threat.severity].icon;
+
+    return (
+        <Dialog open={open} onOpenChange={onOpenChange}>
+            <DialogContent className="max-w-3xl bg-card/95 backdrop-blur-xl border-border/50 text-foreground">
+                <DialogHeader>
+                    <DialogTitle className="flex items-center gap-3 text-2xl font-headline">
+                        <Shield className="w-7 h-7 text-primary" />
+                        {threat.title}
+                    </DialogTitle>
+                     <div className="flex flex-wrap items-center gap-2 pt-2">
+                        <Badge variant="outline" className={cn("font-semibold", severityConfig[threat.severity].color)}>
+                            <SeverityIcon className="h-3.5 w-3.5 mr-1.5" />
+                            {severityConfig[threat.severity].label}
+                        </Badge>
+                        <Badge variant="secondary" className="font-code text-xs">{threat.type}</Badge>
+                        <Badge variant="outline" className={cn("font-semibold uppercase", statusConfig[threat.status].color)}>
+                            {threat.status}
+                        </Badge>
+                    </div>
+                </DialogHeader>
+
+                <div className="space-y-6 py-4 text-sm">
+                    <div className="space-y-2">
+                        <p className="font-semibold text-muted-foreground tracking-wider uppercase text-xs">Description</p>
+                        <p className="text-foreground/90">{threat.description}</p>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div className="bg-muted/30 p-4 rounded-lg space-y-2">
+                             <p className="font-semibold text-muted-foreground tracking-wider uppercase text-xs flex items-center gap-2"><MapPin className="w-4 h-4" /> Source IP</p>
+                             <p className="font-code text-base">{threat.ip}</p>
+                        </div>
+                         <div className="bg-muted/30 p-4 rounded-lg space-y-2">
+                             <p className="font-semibold text-muted-foreground tracking-wider uppercase text-xs flex items-center gap-2"><Target className="w-4 h-4" /> Target</p>
+                             <p className="text-base">{threat.target}</p>
+                        </div>
+                         <div className="bg-muted/30 p-4 rounded-lg space-y-2">
+                             <p className="font-semibold text-muted-foreground tracking-wider uppercase text-xs flex items-center gap-2"><Clock className="w-4 h-4" /> Detected At</p>
+                             <p className="text-base">{threat.timestamp.toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit'})}</p>
+                        </div>
+                         <div className="bg-muted/30 p-4 rounded-lg space-y-2">
+                             <p className="font-semibold text-muted-foreground tracking-wider uppercase text-xs flex items-center gap-2"><User className="w-4 h-4" /> Created By</p>
+                             <p className="text-base">{threat.createdBy}</p>
+                        </div>
+                    </div>
+
+                     <div className="space-y-2">
+                        <p className="font-semibold text-muted-foreground tracking-wider uppercase text-xs">Affected Systems</p>
+                        <div className="flex flex-wrap gap-2">
+                            {threat.affectedSystems.map(system => (
+                                <Badge key={system} variant="destructive" className="bg-destructive/10 text-destructive border-destructive/20 font-code font-normal">
+                                    {system}
+                                </Badge>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+
+                <DialogFooter>
+                    <Button
+                        onClick={() => onMarkResolved(threat.id)}
+                        className="bg-green-600 hover:bg-green-700 text-primary-foreground w-full disabled:bg-green-600/50"
+                        disabled={threat.status === 'RESOLVED'}
+                    >
+                        <CheckCircle className="mr-2" />
+                        {threat.status === 'RESOLVED' ? 'Resolved' : 'Mark Resolved'}
+                    </Button>
+                </DialogFooter>
+            </DialogContent>
+        </Dialog>
+    );
 }
 
 export default function ThreatManagementPage() {
@@ -128,6 +208,7 @@ export default function ThreatManagementPage() {
   const [statusFilter, setStatusFilter] = useState("all");
   const [severityFilter, setSeverityFilter] = useState("all");
   const [isReportDialogOpen, setIsReportDialogOpen] = useState(false);
+  const [selectedThreat, setSelectedThreat] = useState<Threat | null>(null);
 
   const initialNewThreatState = {
     title: "",
@@ -175,7 +256,6 @@ export default function ThreatManagementPage() {
   const handleReportSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!newThreat.title || !newThreat.type || !newThreat.description || !newThreat.ip || !newThreat.target) {
-        // Basic validation
         alert("Please fill out all fields.");
         return;
     }
@@ -184,11 +264,19 @@ export default function ThreatManagementPage() {
       ...newThreat,
       status: "INVESTIGATING",
       timestamp: new Date(),
+      createdBy: 'admin@mirage.com',
+      affectedSystems: [],
     };
     setThreats((prev) => [newThreatData, ...prev]);
     setIsReportDialogOpen(false);
     setNewThreat(initialNewThreatState);
   };
+  
+  const handleMarkResolved = (threatId: string) => {
+    setThreats(prev => prev.map(t => t.id === threatId ? { ...t, status: 'RESOLVED' as const } : t));
+    setSelectedThreat(null);
+  };
+
 
   return (
     <div className="space-y-8">
@@ -301,10 +389,17 @@ export default function ThreatManagementPage() {
         </p>
         <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
           {filteredThreats.map((threat) => (
-            <ThreatCard key={threat.id} threat={threat} />
+            <ThreatCard key={threat.id} threat={threat} onViewDetails={() => setSelectedThreat(threat)} />
           ))}
         </div>
       </div>
+      
+      <ThreatDetailsDialog 
+        threat={selectedThreat}
+        open={!!selectedThreat}
+        onOpenChange={(isOpen) => !isOpen && setSelectedThreat(null)}
+        onMarkResolved={handleMarkResolved}
+      />
     </div>
   );
 }

@@ -64,6 +64,8 @@ export type Threat = {
   ip: string;
   target: string;
   timestamp: Date;
+  createdBy: string;
+  affectedSystems: string[];
 };
 
 export const initialThreatData: Threat[] = [
@@ -73,21 +75,25 @@ export const initialThreatData: Threat[] = [
     severity: 'CRITICAL',
     status: 'ACTIVE',
     type: 'ransomware',
-    description: 'Detected encryption activity on critical finance server. Multiple files being encrypted with...',
+    description: 'Detected encryption activity on critical finance server. Multiple files being encrypted with a known ransomware variant. Immediate action required.',
     ip: '185.220.101.47',
     target: 'Finance Database Server',
     timestamp: new Date('2025-01-15T13:53:00Z'),
+    createdBy: 'system@mirage.com',
+    affectedSystems: ['FIN-DB-01', 'FIN-DB-02', 'BACKUP-SRV-01'],
   },
   {
     id: '2',
-    title: 'Phishing Campaign Targeting...',
+    title: 'Phishing Campaign Targeting Employees',
     severity: 'HIGH',
     status: 'INVESTIGATING',
     type: 'phishing',
-    description: 'Mass phishing email campaign detected. Emails impersonating IT department...',
+    description: 'Mass phishing email campaign detected. Emails impersonating IT department requesting password reset. 23 employees clicked suspicious link.',
     ip: '203.0.113.42',
     target: 'Corporate Email System',
     timestamp: new Date('2025-01-15T11:45:00Z'),
+    createdBy: 'sj0269950@gmail.com',
+    affectedSystems: ['MAIL-01', 'MAIL-02'],
   },
   {
     id: '3',
@@ -95,10 +101,12 @@ export const initialThreatData: Threat[] = [
     severity: 'HIGH',
     status: 'CONTAINED',
     type: 'ddos',
-    description: 'Distributed denial of service attack detected. Peak traffic reached 150Gbps. Attack has be...',
+    description: 'Distributed denial of service attack detected. Peak traffic reached 150Gbps. Attack has been mitigated by traffic scrubbing service.',
     ip: 'Multiple IPs',
     target: 'Public Web Servers',
     timestamp: new Date('2025-01-15T09:15:00Z'),
+    createdBy: 'netops@mirage.com',
+    affectedSystems: ['WEB-01', 'WEB-02', 'WEB-03', 'LB-01'],
   },
   {
     id: '4',
@@ -110,6 +118,8 @@ export const initialThreatData: Threat[] = [
     ip: 'N/A',
     target: 'WebApp Frontend',
     timestamp: new Date('2025-01-14T18:20:00Z'),
+    createdBy: 'devsecops@mirage.com',
+    affectedSystems: ['webapp-v1.2.3'],
   },
   {
     id: '5',
@@ -121,6 +131,8 @@ export const initialThreatData: Threat[] = [
     ip: '198.51.100.0/24',
     target: 'VPN Gateway',
     timestamp: new Date('2025-01-15T14:05:00Z'),
+    createdBy: 'system@mirage.com',
+    affectedSystems: ['VPN-GW-01'],
   },
   {
     id: '6',
@@ -132,5 +144,7 @@ export const initialThreatData: Threat[] = [
     ip: '10.1.10.54',
     target: 'MK-PC-075',
     timestamp: new Date('2025-01-13T10:00:00Z'),
+    createdBy: 'endpoint-security@mirage.com',
+    affectedSystems: ['MK-PC-075'],
   },
 ];
