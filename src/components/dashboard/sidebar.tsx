@@ -38,8 +38,8 @@ function NavContent({ isMobile = false }: { isMobile?: boolean }) {
     ? "flex items-center gap-4 rounded-xl px-3 py-2"
     : "flex items-center gap-3 rounded-lg px-3 py-2 transition-all";
   
-    const activeClass = isMobile ? "bg-muted text-primary" : "bg-muted text-primary";
-    const inactiveClass = isMobile ? "text-muted-foreground hover:text-foreground" : "text-muted-foreground hover:text-primary";
+    const activeClass = isMobile ? "bg-muted text-primary" : "bg-sidebar-accent text-sidebar-primary";
+    const inactiveClass = isMobile ? "text-muted-foreground hover:text-foreground" : "text-sidebar-foreground hover:text-sidebar-primary";
 
     return (
         <nav className={`grid gap-2 text-lg font-medium ${isMobile ? 'p-4' : 'items-start px-2 text-sm lg:px-4'}`}>
@@ -60,11 +60,11 @@ function NavContent({ isMobile = false }: { isMobile?: boolean }) {
 export function DashboardSidebar() {
   return (
     <>
-      <aside className="hidden border-r bg-card md:flex md:flex-col w-64">
-        <div className="flex h-16 items-center border-b px-6">
+      <aside className="hidden border-r bg-sidebar md:flex md:flex-col w-64">
+        <div className="flex h-16 items-center border-b border-sidebar-border px-6">
           <Link href="/dashboard" className="flex items-center gap-2 font-semibold">
             <ShieldCheck className="h-6 w-6 text-primary" />
-            <span className="font-headline text-lg uppercase tracking-wider">Mirage Control</span>
+            <span className="font-headline text-lg uppercase tracking-wider">Threat Intel</span>
           </Link>
         </div>
         <div className="flex flex-1 flex-col justify-between">
@@ -72,7 +72,7 @@ export function DashboardSidebar() {
             <div className="mt-auto p-4">
                 <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" className="flex items-center gap-2 w-full justify-start h-14">
+                    <Button variant="ghost" className="flex items-center gap-2 w-full justify-start h-14 hover:bg-sidebar-accent">
                     <Avatar className="h-9 w-9">
                         <AvatarImage src="https://picsum.photos/seed/cyber-admin/40/40" alt="User" />
                         <AvatarFallback>AU</AvatarFallback>
@@ -118,7 +118,7 @@ export function DashboardSidebar() {
              <div className="flex h-16 items-center border-b px-6">
                 <Link href="/dashboard" className="flex items-center gap-2 font-semibold">
                   <ShieldCheck className="h-6 w-6 text-primary" />
-                  <span className="font-headline text-lg uppercase tracking-wider">Mirage</span>
+                  <span className="font-headline text-lg uppercase tracking-wider">Threat Intel</span>
                 </Link>
               </div>
             <NavContent isMobile={true} />
@@ -126,7 +126,7 @@ export function DashboardSidebar() {
         </Sheet>
         <Link href="/dashboard" className="flex items-center gap-2 font-semibold md:hidden">
           <ShieldCheck className="h-6 w-6 text-primary" />
-          <span className="font-headline text-lg uppercase tracking-wider">Mirage</span>
+          <span className="font-headline text-lg uppercase tracking-wider">Threat Intel</span>
         </Link>
       </header>
     </>

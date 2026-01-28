@@ -1,83 +1,91 @@
+
 import {
-  AlertTriangle,
-  Activity,
-  Eye,
-  Database,
+  BrainCircuit,
+  PlayCircle,
+  Target,
+  Timer,
+  Users,
+  TrendingUp,
+  Map,
 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { GlobalAttackMap } from "@/components/dashboard/global-attack-map";
-import { LiveAlerts } from "@/components/dashboard/live-alerts";
+import { AttackTypeDistribution } from "@/components/dashboard/attack-type-distribution";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 interface StatCardProps {
   title: string;
   value: string;
   icon: React.ElementType;
-  iconColor?: string;
-  note?: string;
+  className?: string;
 }
 
-function StatCard({ title, value, icon: Icon, iconColor, note }: StatCardProps) {
+function StatCard({ title, value, icon: Icon, className }: StatCardProps) {
   return (
-    <Card className="bg-card/80">
+    <Card className={`bg-card/80 backdrop-blur-sm border-border/50 ${className}`}>
       <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
         <CardTitle className="text-sm font-medium uppercase tracking-wider text-muted-foreground">
           {title}
         </CardTitle>
-        <Icon className={`h-5 w-5 ${iconColor || 'text-muted-foreground'}`} />
       </CardHeader>
-      <CardContent>
-        <div className={`text-4xl font-bold ${iconColor || 'text-foreground'}`}>{value}</div>
-        {note && <p className="text-xs text-muted-foreground">{note}</p>}
+      <CardContent className="flex items-end justify-between">
+        <div className="text-4xl font-bold">{value}</div>
+        <Icon className="h-8 w-8 text-muted-foreground" />
       </CardContent>
     </Card>
   );
 }
 
-
 export default function DashboardPage() {
   return (
     <div className="space-y-8">
-      <header className="space-y-1">
-        <h1 className="text-3xl font-bold font-headline tracking-wider uppercase">Mirage Control</h1>
-        <p className="text-muted-foreground">Real-time Threat Intelligence Dashboard</p>
+      <header className="flex flex-wrap items-center justify-between gap-4">
+        <div className="flex items-center gap-4">
+          <BrainCircuit className="h-10 w-10 text-primary" />
+          <div>
+            <h1 className="text-3xl font-bold font-headline tracking-wider uppercase">Threat Intelligence & Deception Center</h1>
+            <p className="text-muted-foreground">AI-Powered Active Defense & Forensic Analysis</p>
+          </div>
+        </div>
+        <Button asChild>
+          <Link href="#">
+            <PlayCircle className="mr-2" />
+            Launch Mirage Demo
+          </Link>
+        </Button>
       </header>
 
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-        <StatCard title="Total Intrusions" value="30" icon={AlertTriangle} iconColor="text-destructive" />
-        <StatCard title="Active Threats" value="19" icon={Activity} iconColor="text-destructive" />
-        <StatCard title="Mirage Sessions" value="19" icon={Eye} iconColor="text-accent" />
-        <StatCard title="Forensic Records" value="24" icon={Database} iconColor="text-primary" />
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <Card className="lg:col-span-2">
-          <CardHeader>
-            <CardTitle className="uppercase tracking-wider">Global Attack Map</CardTitle>
-          </CardHeader>
-          <CardContent className="p-2">
-            <GlobalAttackMap />
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader>
-            <CardTitle className="uppercase tracking-wider">Live Alerts</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <LiveAlerts />
-          </CardContent>
-        </Card>
-      </div>
-
-      <div className="text-center">
-        <Link href="/dashboard/forensics">
-          <Button size="lg">
-            <Eye className="mr-2 h-4 w-4" />
-            View Detailed Forensics
-          </Button>
-        </Link>
-      </div>
+      <Tabs defaultValue="forensic-analysis">
+        <TabsList className="grid w-full grid-cols-2 md:w-96">
+          <TabsTrigger value="forensic-analysis">
+            <TrendingUp className="mr-2" /> Forensic Analysis
+          </TabsTrigger>
+          <TabsTrigger value="attack-map">
+            <Map className="mr-2" /> Attack Map
+          </TabsTrigger>
+        </TabsList>
+        <TabsContent value="forensic-analysis" className="mt-6 space-y-6">
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            <StatCard title="Total Attacks" value="3" icon={Target} className="text-chart-1" />
+            <StatCard title="Deceptions" value="2" icon={BrainCircuit} className="text-chart-2" />
+            <StatCard title="Avg Time Trapped" value="19.0m" icon={Timer} className="text-chart-3" />
+            <StatCard title="Unique IPs" value="3" icon={Users} className="text-chart-4" />
+          </div>
+          <AttackTypeDistribution />
+        </TabsContent>
+        <TabsContent value="attack-map" className="mt-6">
+            <Card>
+                <CardHeader>
+                    <CardTitle className="uppercase tracking-wider">Global Attack Map</CardTitle>
+                </CardHeader>
+                <CardContent className="p-2">
+                    <GlobalAttackMap />
+                </CardContent>
+            </Card>
+        </TabsContent>
+      </Tabs>
     </div>
   );
 }

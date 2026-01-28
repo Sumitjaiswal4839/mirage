@@ -3,8 +3,8 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: 'MIRAGE CONTROL',
-  description: 'Real-time Threat Intelligence Dashboard.',
+  title: 'Threat Intelligence & Deception Center',
+  description: 'AI-Powered Active Defense & Forensic Analysis.',
 };
 
 export default function RootLayout({
