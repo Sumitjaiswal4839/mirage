@@ -52,6 +52,8 @@ export default function LogAnalysisPage() {
             setIsLoading(false);
         }
     };
+    
+    const ThreatIcon = result ? threatLevelConfig[result.threatLevel].icon : null;
 
     return (
         <div className="space-y-6">
@@ -98,7 +100,7 @@ export default function LogAnalysisPage() {
                 </Card>
             )}
 
-            {result && (
+            {result && ThreatIcon && (
                  <Card>
                     <CardHeader>
                         <CardTitle>Analysis Result</CardTitle>
@@ -107,10 +109,7 @@ export default function LogAnalysisPage() {
                         <div className="flex items-center gap-4">
                             <span className="font-semibold">Threat Level:</span>
                             <Badge variant="outline" className={cn("font-semibold text-base", threatLevelConfig[result.threatLevel].color)}>
-                                {(() => {
-                                    const Icon = threatLevelConfig[result.threatLevel].icon;
-                                    return <Icon className="h-4 w-4 mr-2" />;
-                                })()}
+                                <ThreatIcon className="h-4 w-4 mr-2" />
                                 {threatLevelConfig[result.threatLevel].label}
                             </Badge>
                         </div>
