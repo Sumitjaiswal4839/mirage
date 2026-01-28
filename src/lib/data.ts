@@ -6,8 +6,8 @@ export type Alert = {
   source: string;
 };
 
-const ips = ["10.64.129.13", "10.64.135.173", "10.64.136.226", "10.64.129.7", "10.65.2.118", "10.65.11.4"];
-const targets = ["admin@mirage.com", "root@mirage.com", "api.mirage.com", "db.mirage.com"];
+const ips = ["10.64.129.13", "10.64.135.173", "10.64.136.226", "10.64.129.7", "10.65.2.118", "10.65.11.4", "185.220.101.47", "203.0.113.42"];
+const targets = ["admin@mirage.com", "root@mirage.com", "api.mirage.com", "db.mirage.com", "Finance Database Server", "Corporate Email System", "Public Web Servers"];
 const sources = ["MIRAGE", "CYBERCORP", "UNIT-731", "GHOSTNET"];
 
 export const generateRandomAlert = (): Alert => {
@@ -52,4 +52,85 @@ export const initialForensicRecords: ForensicRecord[] = [
     { id: '3', ip: '10.64.136.226', location: 'Unknown', threatLevel: 'HIGH', timestamp: new Date('2026-01-28T20:31:56Z'), attackMethods: ['brute_force']},
     { id: '4', ip: '10.64.129.7', location: 'Unknown', threatLevel: 'HIGH', timestamp: new Date('2026-01-28T20:31:56Z'), attackMethods: ['brute_force']},
     ...Array.from({ length: 6 }, generateRandomForensicRecord)
+];
+
+export type Threat = {
+  id: string;
+  title: string;
+  severity: 'CRITICAL' | 'HIGH' | 'MEDIUM' | 'LOW';
+  status: 'ACTIVE' | 'INVESTIGATING' | 'CONTAINED' | 'RESOLVED';
+  type: string;
+  description: string;
+  ip: string;
+  target: string;
+  timestamp: Date;
+};
+
+export const initialThreatData: Threat[] = [
+  {
+    id: '1',
+    title: 'Ransomware Attack on Finance...',
+    severity: 'CRITICAL',
+    status: 'ACTIVE',
+    type: 'ransomware',
+    description: 'Detected encryption activity on critical finance server. Multiple files being encrypted with...',
+    ip: '185.220.101.47',
+    target: 'Finance Database Server',
+    timestamp: new Date('2025-01-15T13:53:00Z'),
+  },
+  {
+    id: '2',
+    title: 'Phishing Campaign Targeting...',
+    severity: 'HIGH',
+    status: 'INVESTIGATING',
+    type: 'phishing',
+    description: 'Mass phishing email campaign detected. Emails impersonating IT department...',
+    ip: '203.0.113.42',
+    target: 'Corporate Email System',
+    timestamp: new Date('2025-01-15T11:45:00Z'),
+  },
+  {
+    id: '3',
+    title: 'DDoS Attack on Web...',
+    severity: 'HIGH',
+    status: 'CONTAINED',
+    type: 'ddos',
+    description: 'Distributed denial of service attack detected. Peak traffic reached 150Gbps. Attack has be...',
+    ip: 'Multiple IPs',
+    target: 'Public Web Servers',
+    timestamp: new Date('2025-01-15T09:15:00Z'),
+  },
+  {
+    id: '4',
+    title: 'Potential XSS Vulnerability',
+    severity: 'MEDIUM',
+    status: 'RESOLVED',
+    type: 'xss',
+    description: 'A potential cross-site scripting vulnerability was identified and patched in the user profile page.',
+    ip: 'N/A',
+    target: 'WebApp Frontend',
+    timestamp: new Date('2025-01-14T18:20:00Z'),
+  },
+  {
+    id: '5',
+    title: 'Anomalous Login Activity',
+    severity: 'MEDIUM',
+    status: 'INVESTIGATING',
+    type: 'brute-force',
+    description: 'Multiple failed login attempts from a suspicious IP range, followed by a successful login.',
+    ip: '198.51.100.0/24',
+    target: 'VPN Gateway',
+    timestamp: new Date('2025-01-15T14:05:00Z'),
+  },
+  {
+    id: '6',
+    title: 'Malware Detected on Workstation',
+    severity: 'HIGH',
+    status: 'CONTAINED',
+    type: 'malware',
+    description: 'Antivirus flagged and quarantined a malicious executable on a marketing department workstation.',
+    ip: '10.1.10.54',
+    target: 'MK-PC-075',
+    timestamp: new Date('2025-01-13T10:00:00Z'),
+  },
 ];
