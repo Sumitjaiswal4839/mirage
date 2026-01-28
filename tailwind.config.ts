@@ -11,8 +11,11 @@ export default {
     extend: {
       fontFamily: {
         body: ['Inter', 'sans-serif'],
-        headline: ['Inter', 'sans-serif'],
+        headline: ['Bai Jamjuree', 'sans-serif'],
         code: ['Source Code Pro', 'monospace'],
+      },
+      backgroundImage: {
+        'radial-gradient-vignette': 'radial-gradient(circle at center, transparent 30%, hsl(var(--background)) 100%)',
       },
       colors: {
         background: 'hsl(var(--background))',

@@ -12,12 +12,12 @@ export default function Home() {
           src={bgImage.imageUrl}
           alt={bgImage.description}
           fill
-          className="object-cover z-0 opacity-10"
+          className="object-cover z-0 opacity-20"
           data-ai-hint={bgImage.imageHint}
           priority
         />
       )}
-      <div className="absolute inset-0 bg-gradient-to-br from-background via-background/80 to-background z-10" />
+      <div className="absolute inset-0 bg-radial-gradient-vignette z-10" />
       <div className="z-20">
         <LoginForm />
       </div>

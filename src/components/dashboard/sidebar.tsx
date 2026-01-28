@@ -72,7 +72,7 @@ export function DashboardSidebar() {
                 <DropdownMenuTrigger asChild>
                     <Button variant="ghost" className="flex items-center gap-2 w-full justify-start h-14">
                     <Avatar className="h-9 w-9">
-                        <AvatarImage src="https://picsum.photos/seed/user/40/40" alt="User" />
+                        <AvatarImage src="https://picsum.photos/seed/cyber-admin/40/40" alt="User" />
                         <AvatarFallback>AU</AvatarFallback>
                     </Avatar>
                     <div className="flex flex-col items-start">

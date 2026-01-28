@@ -2,9 +2,9 @@
   "placeholderImages": [
     {
       "id": "login-background",
-      "description": "Abstract network patterns on a dark background, representing cybersecurity.",
-      "imageUrl": "https://images.unsplash.com/photo-1738082956242-d897b9177bba?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxuZXR3b3JrJTIwYWJzdHJhY3R8ZW58MHx8fHwxNzY5NjAwMDgxfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "network abstract"
+      "description": "A futuristic digital circuit board with glowing pathways.",
+      "imageUrl": "https://images.unsplash.com/photo-1593432294665-334c657a7316?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxjeWJlcnB1bmslMjBjaXJjdWl0fGVufDB8fHx8MTcyMDY0MzQyN3ww&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "cyberpunk circuit"
     }
   ]
 }

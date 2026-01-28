@@ -17,7 +17,7 @@ export function LoginForm() {
   };
 
   return (
-    <Card className="w-full max-w-sm bg-card/80 backdrop-blur-sm">
+    <Card className="w-full max-w-sm bg-card/60 backdrop-blur-lg border-border/50">
       <CardHeader className="text-center">
         <div className="flex justify-center mb-4">
             <ShieldCheck className="w-12 h-12 text-primary" />

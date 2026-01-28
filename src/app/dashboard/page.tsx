@@ -27,7 +27,7 @@ export default function DashboardPage() {
             <Activity className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-green-400">All Systems Operational</div>
+            <div className="text-2xl font-bold text-accent">All Systems Operational</div>
             <p className="text-xs text-muted-foreground">Last check: a few seconds ago</p>
           </CardContent>
         </Card>
