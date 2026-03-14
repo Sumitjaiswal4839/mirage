@@ -1,4 +1,6 @@
 
+"use client";
+
 import {
   BrainCircuit,
   PlayCircle,
@@ -7,6 +9,7 @@ import {
   Users,
   TrendingUp,
   Map,
+  Download,
 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { GlobalAttackMap } from "@/components/dashboard/global-attack-map";
@@ -14,6 +17,7 @@ import { AttackTypeDistribution } from "@/components/dashboard/attack-type-distr
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useToast } from "@/hooks/use-toast";
 
 interface StatCardProps {
   title: string;
@@ -39,6 +43,33 @@ function StatCard({ title, value, icon: Icon, className }: StatCardProps) {
 }
 
 export default function DashboardPage() {
+  const { toast } = useToast();
+
+  const handleExportSystemManifest = () => {
+    const data = {
+      system: "MIRAGE-ALPHA-01",
+      timestamp: new Date().toISOString(),
+      status: "OPERATIONAL",
+      threats_detected: 3,
+      active_deceptions: 2,
+      log_level: "FORENSIC",
+    };
+    
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `mirage_manifest_${Date.now()}.json`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    
+    toast({
+      title: "Manifest Generated",
+      description: "System intelligence data has been exported to a JSON file.",
+    });
+  };
+
   return (
     <div className="space-y-8">
       <header className="flex flex-wrap items-center justify-between gap-4">
@@ -49,12 +80,18 @@ export default function DashboardPage() {
             <p className="text-muted-foreground">AI-Powered Active Defense & Forensic Analysis</p>
           </div>
         </div>
-        <Button asChild>
-          <Link href="#">
-            <PlayCircle className="mr-2" />
-            Launch Mirage Demo
-          </Link>
-        </Button>
+        <div className="flex gap-3">
+            <Button variant="outline" onClick={handleExportSystemManifest}>
+                <Download className="mr-2 h-4 w-4" />
+                Export Manifest
+            </Button>
+            <Button asChild>
+                <Link href="#">
+                    <PlayCircle className="mr-2" />
+                    Launch Mirage Demo
+                </Link>
+            </Button>
+        </div>
       </header>
 
       <Tabs defaultValue="forensic-analysis">
