@@ -13,6 +13,7 @@ import {
   Settings,
   History,
   Shield,
+  Info,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
@@ -32,6 +33,7 @@ const navItems = [
   { href: "/dashboard/log-analysis", icon: FileText, label: "Log Analysis" },
   { href: "/dashboard/vulnerability-scanner", icon: ShieldAlert, label: "Vulnerability Scanner" },
   { href: "/dashboard/forensics", icon: History, label: "Forensics" },
+  { href: "/dashboard/system-info", icon: Info, label: "System Info" },
 ];
 
 function NavContent({ isMobile = false }: { isMobile?: boolean }) {
