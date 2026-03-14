@@ -1,6 +1,6 @@
 "use client";
 
-import { Info, Download, Terminal, HardDrive, ShieldCheck, HelpCircle, ExternalLink } from "lucide-react";
+import { Info, Download, Terminal, HardDrive, ShieldCheck, HelpCircle, ArrowUpRight } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 export default function SystemInfoPage() {
@@ -23,44 +23,39 @@ export default function SystemInfoPage() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-xl text-primary font-headline">
               <Download className="w-6 h-6" />
-              Project Source Retrieval Guide
+              ZIP Download Guide (Kahan hai Download?)
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-6">
-            <div className="bg-destructive/10 border border-destructive/20 p-4 rounded-lg flex items-start gap-3">
-              <ShieldCheck className="w-5 h-5 text-destructive shrink-0 mt-0.5" />
-              <p className="text-sm font-semibold">
-                IMPORTANT: You cannot download the source from the "Hello, Sumit" dashboard screen.
-              </p>
+            <div className="bg-primary/10 border border-primary/20 p-4 rounded-lg flex items-start gap-3">
+              <ArrowUpRight className="w-6 h-6 text-primary shrink-0 animate-bounce" />
+              <div>
+                <p className="text-sm font-bold text-primary uppercase">Upar dekhiye (Look at the Top Bar):</p>
+                <p className="text-xs text-muted-foreground mt-1">
+                  Aapke browser window mein sabse upar ek black bar hai jahan "Firebase Studio" likha hai.
+                </p>
+              </div>
             </div>
 
-            <p className="text-sm text-foreground/80 leading-relaxed">
-              Follow these exact steps to receive your project ZIP archive:
-            </p>
-            
             <div className="grid gap-4">
                 <div className="bg-black/40 p-5 rounded border border-primary/20 font-code text-sm space-y-4">
                 <div className="flex items-start gap-3">
-                    <span className="bg-primary text-black px-2 py-0.5 rounded text-xs font-bold">01</span>
-                    <p className="text-primary">Click on your project name (**Mirage CyberView**) from the main dashboard to open the code editor.</p>
+                    <span className="bg-primary text-black px-2 py-0.5 rounded text-xs font-bold">ST-01</span>
+                    <p className="text-primary">Screen ke **Top-Right corner** mein jaayein (Publish button ke left side).</p>
                 </div>
                 <div className="flex items-start gap-3">
-                    <span className="bg-primary text-black px-2 py-0.5 rounded text-xs font-bold">02</span>
-                    <p className="text-primary">Look at the **black bar at the very top** of the screen (the Firebase Studio header).</p>
+                    <span className="bg-primary text-black px-2 py-0.5 rounded text-xs font-bold">ST-02</span>
+                    <p className="text-primary">Wahan ek **Download icon** hai (Arrow pointing down into a tray).</p>
                 </div>
                 <div className="flex items-start gap-3">
-                    <span className="bg-primary text-black px-2 py-0.5 rounded text-xs font-bold">03</span>
-                    <p className="text-primary">Next to the project title, find the **Download Icon** (an arrow pointing down into a tray).</p>
-                </div>
-                <div className="flex items-start gap-3">
-                    <span className="bg-primary text-black px-2 py-0.5 rounded text-xs font-bold">04</span>
-                    <p className="text-primary">Click it to start the automated package build and download your `.zip` file.</p>
+                    <span className="bg-primary text-black px-2 py-0.5 rounded text-xs font-bold">ST-03</span>
+                    <p className="text-primary">Uspe click karte hi aapka pura project `.zip` file mein download ho jayega.</p>
                 </div>
                 </div>
                 
                 <div className="flex items-center gap-3 p-4 bg-muted/20 rounded-lg border border-border/50 italic text-xs text-muted-foreground">
                     <HelpCircle className="w-4 h-4 shrink-0" />
-                    Note: The button is part of the browser's top interface bar, not inside the website's sidebar.
+                    Note: Agar aapko icon nahi dikh raha, toh ensure karein ki aap "Mirage CyberView" project ke andar hain.
                 </div>
             </div>
           </CardContent>
@@ -76,7 +71,7 @@ export default function SystemInfoPage() {
             </CardHeader>
             <CardContent className="space-y-2">
                 <p className="text-sm text-muted-foreground">
-                Individual data manifests can be exported from the <span className="text-primary">Dashboard</span> using the <span className="text-primary">Export Manifest</span> button. This generates a JSON snapshot.
+                Aap data manifest ko dashboard se bhi export kar sakte hain JSON format mein.
                 </p>
             </CardContent>
             </Card>
@@ -85,12 +80,12 @@ export default function SystemInfoPage() {
             <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-lg">
                 <Terminal className="w-5 h-5 text-primary" />
-                Access Protocols
+                Terminal Security
                 </CardTitle>
             </CardHeader>
             <CardContent className="space-y-2">
                 <p className="text-sm text-muted-foreground">
-                Current connection is <span className="text-primary">STABLE</span>. Use the terminal sidebar to navigate between intelligence modules.
+                System encryption is active. All forensic logs are being recorded for audit.
                 </p>
             </CardContent>
             </Card>

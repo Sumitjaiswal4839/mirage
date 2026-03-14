@@ -53,7 +53,6 @@ export default function LogAnalysisPage() {
         }
     };
     
-    // Fix: Destructure the icon component so it can be used as a JSX tag
     const ThreatIcon = result ? threatLevelConfig[result.threatLevel].icon : null;
 
     return (
