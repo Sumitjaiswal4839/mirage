@@ -1,7 +1,8 @@
 "use client";
 
-import { Info, Download, Terminal, HardDrive, ShieldCheck, HelpCircle, ArrowUpRight } from "lucide-react";
+import { Info, Download, Terminal, HardDrive, ShieldCheck, HelpCircle, ArrowUpRight, AlertCircle, RefreshCw } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
 export default function SystemInfoPage() {
   return (
@@ -23,72 +24,81 @@ export default function SystemInfoPage() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-xl text-primary font-headline">
               <Download className="w-6 h-6" />
-              ZIP Download Guide (Kahan hai Download?)
+              ZIP Download Guide (Kahan hai Download Icon?)
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-6">
-            <div className="bg-primary/10 border border-primary/20 p-4 rounded-lg flex items-start gap-3">
-              <ArrowUpRight className="w-6 h-6 text-primary shrink-0 animate-bounce" />
-              <div>
-                <p className="text-sm font-bold text-primary uppercase">Upar dekhiye (Look at the Top Bar):</p>
-                <p className="text-xs text-muted-foreground mt-1">
-                  Aapke browser window mein sabse upar ek black bar hai jahan "Firebase Studio" likha hai.
-                </p>
-              </div>
-            </div>
+            <Alert variant="destructive" className="bg-destructive/10 border-destructive/30 text-destructive">
+              <AlertCircle className="h-4 w-4" />
+              <AlertTitle>Icon Missing?</AlertTitle>
+              <AlertDescription>
+                Agar aapko Top Bar mein <strong>Publish</strong> button ke bagal mein download icon nahi dikh raha, toh niche diye gaye steps try karein.
+              </AlertDescription>
+            </Alert>
 
             <div className="grid gap-4">
-                <div className="bg-black/40 p-5 rounded border border-primary/20 font-code text-sm space-y-4">
+              <div className="bg-black/40 p-5 rounded border border-primary/20 font-code text-sm space-y-4">
                 <div className="flex items-start gap-3">
-                    <span className="bg-primary text-black px-2 py-0.5 rounded text-xs font-bold">ST-01</span>
-                    <p className="text-primary">Screen ke **Top-Right corner** mein jaayein (Publish button ke left side).</p>
+                  <span className="bg-primary text-black px-2 py-0.5 rounded text-xs font-bold">OPT-A</span>
+                  <div>
+                    <p className="text-primary font-bold">Screen Resize:</p>
+                    <p className="text-muted-foreground">Browser window ko Full Screen karein (F11 press karein). Kabhi kabhi choti screen par icon chup jata hai.</p>
+                  </div>
                 </div>
                 <div className="flex items-start gap-3">
-                    <span className="bg-primary text-black px-2 py-0.5 rounded text-xs font-bold">ST-02</span>
-                    <p className="text-primary">Wahan ek **Download icon** hai (Arrow pointing down into a tray).</p>
+                  <span className="bg-primary text-black px-2 py-0.5 rounded text-xs font-bold">OPT-B</span>
+                  <div>
+                    <p className="text-primary font-bold">Check Left Side:</p>
+                    <p className="text-muted-foreground">Screen ke upar Left corner mein jahan "Mirage CyberView" likha hai, uske bagal mein dekhiye.</p>
+                  </div>
                 </div>
                 <div className="flex items-start gap-3">
-                    <span className="bg-primary text-black px-2 py-0.5 rounded text-xs font-bold">ST-03</span>
-                    <p className="text-primary">Uspe click karte hi aapka pura project `.zip` file mein download ho jayega.</p>
+                  <span className="bg-primary text-black px-2 py-0.5 rounded text-xs font-bold">OPT-C</span>
+                  <div>
+                    <p className="text-primary font-bold">Project List:</p>
+                    <p className="text-muted-foreground">Piche dashboard par ja kar project card par jo "Three Dots" (...) hote hain, wahan check karein.</p>
+                  </div>
                 </div>
-                </div>
-                
-                <div className="flex items-center gap-3 p-4 bg-muted/20 rounded-lg border border-border/50 italic text-xs text-muted-foreground">
-                    <HelpCircle className="w-4 h-4 shrink-0" />
-                    Note: Agar aapko icon nahi dikh raha, toh ensure karein ki aap "Mirage CyberView" project ke andar hain.
-                </div>
+              </div>
+
+              <div className="bg-primary/5 border border-primary/20 p-4 rounded-lg flex items-center gap-4">
+                <RefreshCw className="w-8 h-8 text-primary animate-spin-slow" />
+                <p className="text-xs text-muted-foreground italic">
+                  Note: Download icon ek "Tray" jaisa dikhta hai jisme niche ki taraf arrow hota hai. Yeh button sirf tabhi dikhta hai jab project open ho.
+                </p>
+              </div>
             </div>
           </CardContent>
         </Card>
 
         <div className="grid md:grid-cols-2 gap-6">
-            <Card className="bg-card/50 border-primary/20">
+          <Card className="bg-card/50 border-primary/20">
             <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-lg">
+              <CardTitle className="flex items-center gap-2 text-lg">
                 <HardDrive className="w-5 h-5 text-primary" />
                 Intelligence Export
-                </CardTitle>
+              </CardTitle>
             </CardHeader>
             <CardContent className="space-y-2">
-                <p className="text-sm text-muted-foreground">
-                Aap data manifest ko dashboard se bhi export kar sakte hain JSON format mein.
-                </p>
+              <p className="text-sm text-muted-foreground">
+                Aap data manifest ko dashboard se export kar sakte hain. Yeh code nahi, balki system ki current status report (JSON) download karega.
+              </p>
             </CardContent>
-            </Card>
+          </Card>
 
-            <Card className="bg-card/50 border-primary/20">
+          <Card className="bg-card/50 border-primary/20">
             <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-lg">
-                <Terminal className="w-5 h-5 text-primary" />
-                Terminal Security
-                </CardTitle>
+              <CardTitle className="flex items-center gap-2 text-lg">
+                <ShieldCheck className="w-5 h-5 text-primary" />
+                System Protocol
+              </CardTitle>
             </CardHeader>
             <CardContent className="space-y-2">
-                <p className="text-sm text-muted-foreground">
-                System encryption is active. All forensic logs are being recorded for audit.
-                </p>
+              <p className="text-sm text-muted-foreground">
+                Security protocols are active. All downloads are scanned for malware before encryption.
+              </p>
             </CardContent>
-            </Card>
+          </Card>
         </div>
       </div>
 
